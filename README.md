@@ -1,63 +1,152 @@
-## Book Translation Tool (with Gemini API)
-A Python tool  to translate PDF documents page-by-page using the Google Gemini, maintaining translation context.
+# ⚠️ Deprecated Project — Book Translation Tool (Legacy Version)
 
-### Features
-* __Intelligent Translation:__ Leverages the power of **Google Gemini** for high-quality, nuanced translations.
-* __Context Preservation:__ Feeds the translation from the previous page as context for the next one, improving consistency across long documents. 
-* __Structured Output:__ Saves all translations in **JSON Lines** (`.jsonl`) format, perfect for data analysis or further processing.
-* __Advanced Error Handling:__ Robustly manages API errors, including rate limits, with automatic retry logic.
-* __Detailed Logging:__ Tracks every operation with clear, timestamped log messages for easy debugging.
+This repository contains an **earlier implementation** of a PDF translation tool using Large Language Models (LLMs).
 
-### Installation and Configuration
-Follow these steps to set up the project locally.
+👉 **New and improved version available here:**  
+[Agentic Literary Translation Pipeline](INSERT_NEW_REPO_LINK_HERE)
 
-1. **Copy the repository:** 
-   ```bash 
-   git clone [https://github.com/](https://github.com/)<your-username>/book-translation-tool.git
-   cd book-translation-tool 
-   ```
-2. **Create and activate a virtual environment** *(recommended)*:
-   * __macOS/Linux:__
-      ```bash
-      python3 -m venv .venv
-      source .venv/bin/activate
-      ```
-   * __Windows:__
-      ```bash
-      python -m venv .venv
-      .\.venv\Scripts\activate
-      ```
-3. **Install the dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. **Configure your API Key:**
+---
 
-   Copy the example environment file:
-   ```bash
-   cp .env.example .env
-   ```
-   Now, edit the `.env` file and add your Google Gemini API key:
-   ``` py
-   API_KEY = "your_gemini_api_goes_here"
-   ```
-   *You can get your API key from [Google AI Studio](https://aistudio.google.com/app/api-keys)*
+## Why this project is deprecated
 
-### Usage
-1. Place your PDF file (e.g., `book.pdf`) in the root folder of the project.
-2. Create your prompt file (e.g., `prompt.txt`) or use one from the `prompts/` directory as a starting point.
-3. Run the script from your terminal:
-   ```bash
-   python bookTranslation.py
-   ```
-4. Follow the on-screen prompts to provide the paths to your PDF, output file, and prompt file.
+This project was an initial exploration of LLM-based translation.
 
-The script will begin processing the PDF page by page, showing real-time progress.
+The new version introduces a significantly more advanced approach:
 
-### Output Format
-The output `.jsonl` file will contain one JSON object for each page of the PDF.
+- modular architecture
+- agentic workflow (analysis → translation)
+- stylistic modeling (idiolect detection)
+- glossary-driven consistency
+- rolling context for long-form coherence
 
-**Example of a successfully translated page:**
+> This repository is kept for historical and educational purposes.
+
+---
+
+## Context
+
+This project was developed as an early-stage attempt to solve document translation using LLMs.
+
+It focuses on:
+- page-by-page translation
+- prompt-based control
+- basic context preservation (previous page)
+
+While effective, this approach revealed key limitations:
+- weak long-range coherence
+- no control over style or terminology
+- limited scalability
+
+These limitations led to a complete redesign of the system in a newer project.
+
+---
+
+## Comparison with New Version
+
+| Aspect | This Project (Legacy) | New Pipeline |
+|------|----------------------|-------------|
+| Architecture | Single script | Modular system |
+| Workflow | Prompt-based | Agentic pipeline |
+| Context | Previous page | Rolling multi-chapter context |
+| NLP Features | None | Style + glossary extraction |
+| Output Control | Limited | High (structured + guided) |
+
+---
+
+## Overview
+
+A Python tool to translate PDF documents page-by-page using Google Gemini, maintaining basic translation context.
+
+---
+
+## Features
+
+- **Intelligent Translation**  
+  Uses **Google Gemini** for high-quality translations
+
+- **Context Preservation**  
+  Feeds the previous page translation into the next request
+
+- **Structured Output**  
+  Saves results in **JSON Lines (`.jsonl`)** format
+
+- **Advanced Error Handling**  
+  Handles API errors and rate limits with retry logic
+
+- **Detailed Logging**  
+  Provides timestamped logs for debugging and monitoring
+
+---
+
+## Installation and Configuration
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/<your-username>/book-translation-tool.git
+cd book-translation-tool
+````
+
+### 2. Create a virtual environment (recommended)
+
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**Windows**
+
+```bash
+python -m venv .venv
+.\\.venv\\Scripts\\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure API Key
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env`:
+
+```env
+API_KEY=\"your_gemini_api_key\"
+```
+
+Get your key from: [https://aistudio.google.com/app/api-keys](https://aistudio.google.com/app/api-keys)
+
+---
+
+## Usage
+
+1. Place your PDF file (e.g., `book.pdf`) in the root folder
+2. Create or select a prompt file (`prompt.txt`)
+3. Run the script:
+
+```bash
+python bookTranslation.py
+```
+
+4. Provide input/output paths when prompted
+
+The script will process the document page by page.
+
+---
+
+## Output Format
+
+The output `.jsonl` file contains one object per page.
+
+### Successful page
+
 ```json
 {
    "page_number": 1,
@@ -67,7 +156,9 @@ The output `.jsonl` file will contain one JSON object for each page of the PDF.
    "error_message": null
 }
 ```
-**Example of a page that failed:**
+
+### Failed page
+
 ```json
 {
    "page_number": 2,
@@ -78,18 +169,36 @@ The output `.jsonl` file will contain one JSON object for each page of the PDF.
 }
 ```
 
-## Contributing 
-Contributions are welcome! This is a personal project, but I'm, open to collaboration.
-Please feel free to open an issue to discuss a new feature or submit a pull request.
+---
+
+## Contributing
+
+Contributions are welcome.
+
+Feel free to:
+
+* open issues
+* suggest improvements
+* submit pull requests
+
+---
 
 ## License
-This project is licensed under the MIT License - see the `LICENSE` file for details.
+
+MIT License — see `LICENSE` file for details.
+
+---
 
 ## Author
-_**Luca D'Alessandro**_
 
-*Mathematical Sciences for AI Student, Sapienza University of Rome*
+**Luca D'Alessandro**
+Mathematical Sciences for AI — Sapienza University of Rome
 
-Passionate about Artificial Intelligence and building tools to solve real-world problems.
-* **[GitHub](https://github.com/luca-dalessandro)**
-* **[LinkedIn](https://www.linkedin.com/in/luca-d-alessandro-904o13d4/)**
+* GitHub: [https://github.com/luca-dalessandro](https://github.com/luca-dalessandro)
+* LinkedIn: [https://www.linkedin.com/in/luca-d-alessandro-904o13d4/](https://www.linkedin.com/in/luca-d-alessandro-904o13d4/)
+
+---
+
+<p align=\"center\">
+  This project represents the first step in a broader exploration of LLM-based systems.
+</p>
