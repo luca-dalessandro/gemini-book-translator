@@ -3,7 +3,7 @@
 This repository contains an **earlier implementation** of a PDF translation tool using Large Language Models (LLMs).
 
 👉 **New and improved version available here:**  
-[Agentic Literary Translation Pipeline](INSERT_NEW_REPO_LINK_HERE)
+[Agentic Literary Translation Pipeline](https://github.com/luca-dalessandro/gemini-book-translator-2.0)
 
 ---
 
@@ -121,7 +121,7 @@ Edit `.env`:
 API_KEY=\"your_gemini_api_key\"
 ```
 
-Get your key from: [https://aistudio.google.com/app/api-keys](https://aistudio.google.com/app/api-keys)
+Get your key from: [Google AI Studio - API keys](https://aistudio.google.com/app/api-keys)
 
 ---
 
